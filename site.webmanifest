@@ -1,0 +1,15 @@
+{
+ "name": "SimplyKiwi",
+ "short_name": "SimplyKiwi",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#f4f8e8",
+ "theme_color": "#a6cf47",
+ "icons": [
+  {
+   "src": "img/touch.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

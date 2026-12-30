@@ -1,7 +1,9 @@
 // Writes the pages. Run `node build.mjs` after changing anything here.
-import fs from 'node:fs';
+import fs from 'node:fs';import crypto from 'node:crypto';
+const stamp=f=>crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8); // so browsers fetch a changed file at once
 const SITE='https://bchessin.github.io/simplykiwi/';
 const GITHUB='https://github.com/bchessin',LINKEDIN='https://www.linkedin.com/in/bradford-chessin',FOUNDATION='https://buddypoolefoundation.com';
+const KIWI=fs.readFileSync('kiwi.json','utf8'); // the logo's kiwi as curves, for the zoom
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={
  home:svg('<path d="M12 3 2.6 11a1 1 0 0 0 .7 1.8H5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-7.200h1.700a1 1 0 0 0 .7-1.800z"/>'),
@@ -25,16 +27,17 @@ const page=({title,desc,path='',root='',tab,body})=>`<!doctype html>
 <meta property="og:image" content="${SITE}img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="${root}img/favicon.png" type="image/png">
+<link rel="icon" href="${root}img/kiwi.svg" type="image/svg+xml">
+<link rel="alternate icon" href="${root}img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}img/touch.png">
 <link rel="manifest" href="${root}site.webmanifest">
-<link rel="stylesheet" href="${root}style.css">
+<link rel="stylesheet" href="${root}style.css?${stamp('style.css')}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a href="${root||'./'}"><img src="${root}img/logo.png" alt="SimplyKiwi" width="1000" height="237"></a>
+<a href="${root||'./'}"><img src="${root}img/logo.svg" alt="SimplyKiwi" width="1689" height="400"></a>
 <nav aria-label="Main"><a href="${root}#crossbound">Crossbound</a><a href="${root}#stamped">Stamped</a><a href="${root}#originals">Originals</a><a href="${root}about/">About</a></nav>
 <div class="out"><a href="${GITHUB}">GitHub</a><a href="${LINKEDIN}">LinkedIn</a></div>
 </div></header>
@@ -47,30 +50,31 @@ const page=({title,desc,path='',root='',tab,body})=>`<!doctype html>
 ${body}
 </main>
 <footer><div class="wrap">
-<img src="${root}img/logo.png" alt="SimplyKiwi" width="1000" height="237">
+<img src="${root}img/logo.svg" alt="SimplyKiwi" width="1689" height="400">
 <ul><li><a href="${GITHUB}">GitHub</a></li><li><a href="${LINKEDIN}">LinkedIn</a></li><li><a href="https://crossbound.simplykiwi.workers.dev/support">Crossbound support</a></li><li><a href="https://crossbound.simplykiwi.workers.dev/privacy">Crossbound privacy</a></li></ul>
 <p>© ${new Date().getFullYear()} SimplyKiwi LLC. App Store, iPhone, iPad and Apple Watch are trademarks of Apple Inc.</p>
 </div></footer>
-<script src="${root}site.js"></script>
+${tab=='home'?`<script>const KIWI=${KIWI}</script>\n`:''}<script src="${root}site.js?${stamp('site.js')}"></script>
 </body>
 </html>
 `;
 const icon=(n,r='')=>`<img class="icon" src="${r}img/${n}.jpg" alt="" width="400" height="400">`;
-const seed=([n,x,y,r],i)=>`<span class="seed" style="--x:${x}%;--y:${y}%;--r:${r}deg;--i:${i}"><img src="img/${n}.jpg" alt="" width="400" height="400"></span>`;
-const scene=(from,to,h,p)=>`<li data-from="${from}" data-to="${to}"><h3>${h}</h3><p>${p}</p></li>`;
+const seed=([n,name,x,y,r],i)=>`<a class="seed" href="#${n}" style="--x:${x}%;--y:${y}%;--r:${r}deg;--i:${i}"><img src="img/${n}.jpg" alt="" width="400" height="400"><span>${name}</span></a>`;
+const clip=([h,p],i)=>`<li class="clip"><div class="words"><h3>${h}</h3><p>${p}</p></div><div class="device"><video src="video/city-${i+1}.mp4" poster="img/city-${i+1}.jpg" width="590" height="1280" muted playsinline preload="none" aria-label="Crossbound: ${h}"></video></div></li>`;
 const screens=(list,alt)=>`<ul class="screens" tabindex="0" aria-label="${alt}">
 ${list.map(([img,b,t,d],i)=>{const k=i-1.500;return `<li style="--off:${-k*62}%;--tilt:${k*5}deg;--drop:${(k*k*16).toFixed(0)}px"><div class="device island"><img src="img/${img}.jpg" alt="${d}" width="640" height="1391" loading="lazy"></div><div><b>${b}</b><span>${t}</span></div></li>`}).join('\n')}
 </ul><div class="dots" aria-hidden="true"></div>`;
 const card=(id,name,kind,text,i)=>`<article class="card rise" id="${id}" style="--i:${i%2}">${icon(id)}<h3>${name}</h3><p class="kind">${kind}</p><p class="body">${text}</p></article>`;
 
-fs.writeFileSync('index.html',page({tab:'home',title:'SimplyKiwi: Ridiculously fresh apps',
+fs.writeFileSync('index.html',page({tab:'home',title:'SimplyKiwi: Apps that go places',
 desc:'The app studio founded by Bradford Chessin. Crossbound puts New York transit in motion. Stamped maps everywhere you’ve been. Both coming soon.',body:`
 <section class="stage hero"><div class="pin">
-<div class="words"><h1 class="big">Ridiculously fresh apps.</h1>
-<p class="say">A whole city moving in your hand. Every place you’ve ever been, on one map. Coming soon from SimplyKiwi.</p></div>
-<div class="fruit" aria-hidden="true"><div class="slice"><img src="img/kiwi.png" alt="" width="700" height="700"></div>
-${[['crossbound',-285,-60,-80],['stamped',285,-85,90],['trayner',-215,175,-120],['phoco',235,160,110],['snapscanner',-150,-255,-60],['appfall',165,-250,70]].map(seed).join('\n')}
-</div>
+<div class="words"><h1 class="big">Apps that go places.</h1>
+<p class="say">A whole city in motion. Everywhere you’ve ever been. Two new apps, coming soon.</p></div>
+<canvas class="kiwi" aria-hidden="true"></canvas>
+<div class="ring"><nav class="fruit" aria-label="Our apps"><img class="slice" src="img/kiwi.svg" alt="" width="430" height="430">
+${[['crossbound','Crossbound',-285,-95,-80],['stamped','Stamped',285,-95,90],['snapscanner','SnapScanner',-225,165,-110],['appfall','App Fall',225,165,110],['trayner','Trayner',0,268,60]].map(seed).join('\n')}
+</nav></div>
 </div></section>
 
 <section class="statement"><div class="wrap"><p>We take the things you do every day, like catching a train or snapping a photo, and make them feel like magic.</p></div></section>
@@ -92,17 +96,17 @@ ${[['crossbound',-285,-60,-80],['stamped',285,-85,90],['trayner',-215,175,-120],
 <p class="cap b">Bigger canvas.<small>Unfold iPhone Duo and Midtown opens up with it.</small></p>
 </div></section>
 
-<section class="stage film" aria-label="Crossbound in motion"><div class="pin">
-<div class="device"><video src="video/crossbound.mp4" poster="img/video-poster.jpg" muted playsinline preload="metadata" aria-label="Crossbound following trains, a bus and a ferry around New York"></video><button class="toggle" type="button" aria-label="Pause video">❚❚</button></div>
-<ol class="scenes">
-${scene(0,5.4,'The whole city, in motion.','Trains on their tracks. Buses on their streets. Boats on the water.')}
-${scene(5.9,9.4,'Pick a train. Hop on.','Follow it over bridges and around every curve.')}
-${scene(10,15.4,'See the next turn first.','Ride behind your bus and know where it’s headed.')}
-${scene(16.2,19,'If it’s raining, it’s raining.','Rain, snow and fog roll across the map as they happen.')}
-${scene(19.6,22.3,'Bridges soar. Tunnels dive.','Tracks run at their real height, above the street and below it.')}
-${scene(23,26,'Leave at the perfect minute.','Your next departure, with the walk already counted.')}
-</ol>
-</div></section>
+<section class="film" aria-label="Crossbound in motion">
+<ul class="reel" tabindex="0" aria-label="Crossbound videos">
+${[['The whole city, in motion.','Trains on their tracks. Buses on their streets. Boats on the water.'],
+['Pick a train. Hop on.','Follow it over bridges and around every curve.'],
+['See the next turn first.','Ride behind your bus and know where it’s headed.'],
+['If it’s raining, it’s raining.','Rain, snow and fog roll across the map as they happen.'],
+['Bridges soar. Tunnels dive.','Tracks run at their real height, above the street and below it.'],
+['Leave at the perfect minute.','Your next departure, with the walk already counted.']].map(clip).join('\n')}
+</ul>
+<div class="controls" hidden><button type="button" class="prev" aria-label="Previous video">‹</button><div class="marks"></div><button type="button" class="next" aria-label="Next video">›</button><button type="button" class="toggle" aria-label="Pause videos">❚❚</button></div>
+</section>
 
 ${screens([['screen-1','Everything, everywhere','See what’s moving around you right now.','Crossbound’s 3D map of Midtown Manhattan by day'],
 ['screen-2','Ride along','Next stop, delays and all, from right behind the train.','Following a 7 train at night near Queensboro Plaza'],
@@ -188,7 +192,7 @@ ${yr('2011','snapscanner','SnapScanner','Printed pages into text, in 38 language
 </div>`}));
 
 fs.writeFileSync('404.html',page({root:'/simplykiwi/',title:'Page not found: SimplyKiwi',desc:'This page doesn’t exist.',body:`
-<div class="wrap lost"><img src="/simplykiwi/img/kiwi.png" alt="" width="700" height="700"><h1 class="mid">This one’s gone off.</h1><p class="say">There’s no page here. The link may be old or mistyped.</p><a class="pill" href="/simplykiwi/">Go to the home page</a></div>`}));
+<div class="wrap lost"><img src="/simplykiwi/img/kiwi.svg" alt="" width="430" height="430"><h1 class="mid">This one’s gone off.</h1><p class="say">There’s no page here. The link may be old or mistyped.</p><a class="pill" href="/simplykiwi/">Go to the home page</a></div>`}));
 fs.writeFileSync('site.webmanifest',JSON.stringify({name:'SimplyKiwi',short_name:'SimplyKiwi',start_url:'./',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[{src:'img/touch.png',sizes:'512x512',type:'image/png'}]},null,1));
 fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc></url><url><loc>${SITE}about/</loc></url></urlset>\n`);
 fs.writeFileSync('.nojekyll','');

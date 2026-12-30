@@ -3,7 +3,12 @@ import fs from 'node:fs';import crypto from 'node:crypto';
 const stamp=f=>crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8); // so browsers fetch a changed file at once
 const SITE='https://bchessin.github.io/simplykiwi/';
 const GITHUB='https://github.com/bchessin',LINKEDIN='https://www.linkedin.com/in/bradford-chessin',FOUNDATION='https://buddypoolefoundation.com';
-const KIWI=fs.readFileSync('kiwi.json','utf8'); // the logo's kiwi as curves, for the zoom
+// The logo's kiwi as curves. The zoom uses two pictures of it: all of it, and a close-up of the middle that stays sharp at the end.
+const K=JSON.parse(fs.readFileSync('kiwi.json','utf8')),CLOSE=100;
+const draw=(box,shapes,back='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}">${back}${shapes.map(([c,d])=>`<path fill="${c}"${d===K.shapes[0][1]?` stroke="${c}" stroke-width="2.4" stroke-linejoin="round"`:''} d="${d}"/>`).join('')}</svg>`;
+fs.writeFileSync('img/kiwi.svg',draw([K.view[0],K.view[1],K.view[2],K.view[2]],K.shapes));
+fs.writeFileSync('img/kiwi-middle.svg',draw([K.core[0]-CLOSE,K.core[1]-CLOSE,2*CLOSE,2*CLOSE],K.shapes.slice(4),`<path fill="${K.shapes[3][0]}" d="M${K.core[0]-CLOSE} ${K.core[1]-CLOSE}h${2*CLOSE}v${2*CLOSE}h-${2*CLOSE}z"/>`));
+const KIWI=JSON.stringify({side:K.view[2],x:(K.core[0]-K.view[0])/K.view[2],y:(K.core[1]-K.view[1])/K.view[2],rad:K.rad,close:CLOSE});
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={
  home:svg('<path d="M12 3 2.6 11a1 1 0 0 0 .7 1.8H5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-7.200h1.700a1 1 0 0 0 .7-1.800z"/>'),
@@ -39,13 +44,8 @@ const page=({title,desc,path='',root='',tab,body})=>`<!doctype html>
 <header class="top"><div class="wrap">
 <a href="${root||'./'}"><img src="${root}img/logo.svg" alt="SimplyKiwi" width="1689" height="400"></a>
 <nav aria-label="Main"><a href="${root}#crossbound">Crossbound</a><a href="${root}#stamped">Stamped</a><a href="${root}#originals">Originals</a><a href="${root}about/">About</a></nav>
-<div class="out"><a href="${GITHUB}">GitHub</a><a href="${LINKEDIN}">LinkedIn</a></div>
+<div class="out"><a class="small" href="${root}about/"${tab=='about'?' aria-current="page"':''}>About</a><a href="${GITHUB}">GitHub</a><a href="${LINKEDIN}">LinkedIn</a></div>
 </div></header>
-<nav class="tabs" aria-label="Quick">
-<a href="${root||'./'}"${tab=='home'?' aria-current="page"':''}>${I.home}Home</a>
-<a href="${root}#crossbound">${I.apps}Apps</a>
-<a href="${root}about/"${tab=='about'?' aria-current="page"':''}>${I.me}About</a>
-</nav>
 <main id="main">
 ${body}
 </main>
@@ -62,7 +62,7 @@ const icon=(n,r='')=>`<img class="icon" src="${r}img/${n}.jpg" alt="" width="400
 const seed=([n,name,x,y,r],i)=>`<a class="seed" href="#${n}" style="--x:${x}%;--y:${y}%;--r:${r}deg;--i:${i}"><img src="img/${n}.jpg" alt="" width="400" height="400"><span>${name}</span></a>`;
 const clip=([h,p],i)=>`<li class="clip"><div class="words"><h3>${h}</h3><p>${p}</p></div><div class="device"><video src="video/city-${i+1}.mp4" poster="img/city-${i+1}.jpg" width="590" height="1280" muted playsinline preload="none" aria-label="Crossbound: ${h}"></video></div></li>`;
 const screens=(list,alt)=>`<ul class="screens" tabindex="0" aria-label="${alt}">
-${list.map(([img,b,t,d],i)=>{const k=i-1.500;return `<li style="--off:${-k*62}%;--tilt:${k*5}deg;--drop:${(k*k*16).toFixed(0)}px"><div class="device island"><img src="img/${img}.jpg" alt="${d}" width="640" height="1391" loading="lazy"></div><div><b>${b}</b><span>${t}</span></div></li>`}).join('\n')}
+${list.map(([img,b,t,d],i)=>{const k=i-1.500;return `<li style="--off:${-k*62}%;--tilt:${k*5}deg;--drop:${(k*k*16).toFixed(0)}px"><div class="device"><i class="isle"></i><img src="img/${img}.jpg" alt="${d}" width="640" height="1391" loading="lazy"></div><div><b>${b}</b><span>${t}</span></div></li>`}).join('\n')}
 </ul><div class="dots" aria-hidden="true"></div>`;
 const card=(id,name,kind,text,i)=>`<article class="card rise" id="${id}" style="--i:${i%2}">${icon(id)}<h3>${name}</h3><p class="kind">${kind}</p><p class="body">${text}</p></article>`;
 
@@ -71,8 +71,7 @@ desc:'The app studio founded by Bradford Chessin. Crossbound puts New York trans
 <section class="stage hero"><div class="pin">
 <div class="words"><h1 class="big">Apps that go places.</h1>
 <p class="say">A whole city in motion. Everywhere you’ve ever been. Two new apps, coming soon.</p></div>
-<canvas class="kiwi" aria-hidden="true"></canvas>
-<div class="ring"><nav class="fruit" aria-label="Our apps"><img class="slice" src="img/kiwi.svg" alt="" width="430" height="430">
+<div class="ring"><nav class="fruit" aria-label="Our apps"><img class="near one" src="img/kiwi.svg" alt=""><img class="near two" src="img/kiwi-middle.svg" alt=""><span class="roller"><img class="slice" src="img/kiwi.svg" alt="" width="430" height="430"></span>
 ${[['crossbound','Crossbound',-285,-95,-80],['stamped','Stamped',285,-95,90],['snapscanner','SnapScanner',-225,165,-110],['appfall','App Fall',225,165,110],['trayner','Trayner',0,268,60]].map(seed).join('\n')}
 </nav></div>
 </div></section>
@@ -89,9 +88,9 @@ ${[['crossbound','Crossbound',-285,-95,-80],['stamped','Stamped',285,-95,90],['s
 <section class="stage duo" aria-label="Crossbound on iPhone Duo"><div class="pin">
 <p class="cap a">Big city.</p>
 <div class="fold" role="img" aria-label="An iPhone Duo unfolding to show Crossbound’s night map of Midtown Manhattan across its inner screen">
-<div class="half r"><div class="face in"><i></i></div></div>
-<div class="half l"><div class="face in"><i></i></div><div class="face cover"><img src="img/duo-cover.jpg" alt="" width="900" height="1309"></div></div>
-<div class="crease"></div>
+<div class="half r"><div class="face in"><i></i><b class="shade"></b></div></div>
+<div class="half l"><div class="face in"><i></i><b class="shade"></b></div><div class="face cover"><img src="img/duo-cover.jpg" alt="" width="900" height="1309"></div></div>
+<div class="flat"></div>
 </div>
 <p class="cap b">Bigger canvas.<small>Unfold iPhone Duo and Midtown opens up with it.</small></p>
 </div></section>

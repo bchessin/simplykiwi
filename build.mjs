@@ -51,7 +51,7 @@ ${body}
 </main>
 <footer><div class="wrap">
 <img src="${root}img/logo.svg" alt="SimplyKiwi" width="1689" height="400">
-<ul><li><a href="${GITHUB}">GitHub</a></li><li><a href="${LINKEDIN}">LinkedIn</a></li><li><a href="https://crossbound.simplykiwi.workers.dev/support">Crossbound support</a></li><li><a href="https://crossbound.simplykiwi.workers.dev/privacy">Crossbound privacy</a></li></ul>
+<ul><li><a href="${GITHUB}">GitHub</a></li><li><a href="${LINKEDIN}">LinkedIn</a></li><li><a href="https://crossbound.simplykiwi.workers.dev/support">Crossbound support</a></li><li><a href="https://crossbound.simplykiwi.workers.dev/privacy">Crossbound privacy</a></li><li><a href="${root}stamped/support/">Stamped support</a></li><li><a href="${root}stamped/privacy/">Stamped privacy</a></li></ul>
 <p>© ${new Date().getFullYear()} SimplyKiwi LLC. App Store, iPhone, iPad and Apple Watch are trademarks of Apple Inc.</p>
 </div></footer>
 ${tab=='home'?`<script>const KIWI=${KIWI}</script>\n`:''}<script src="${root}site.js?${stamp('site.js')}"></script>
@@ -199,8 +199,16 @@ ${yr('2011','snapscanner','SnapScanner','Printed pages into text, in 38 language
 </div></section>
 </div>`}));
 
+// Stamped's support and privacy pages, which the app and its App Store listing link to. Their words are in text/.
+// The privacy page and the app's own What's Shared and Ads and Your Privacy screens say the same things: change them together.
+for(const[name,title,desc]of[
+ ['support','Help with Stamped','Answers about missing places, wrong locations, trips, workouts, flights, iCloud and removing ads, and how to reach us.'],
+ ['privacy','Stamped and your privacy','What Stamped reads, what it keeps on your device, and the few things that leave it. Your photos are never uploaded.']]){
+ fs.mkdirSync(`stamped/${name}`,{recursive:true});
+ fs.writeFileSync(`stamped/${name}/index.html`,page({title,desc,path:`stamped/${name}/`,root:'../../',body:fs.readFileSync(`text/stamped-${name}.html`,'utf8').trimEnd()}))}
+
 fs.writeFileSync('404.html',page({root:'/simplykiwi/',title:'Page not found: SimplyKiwi',desc:'This page doesn’t exist.',body:`
 <div class="wrap lost"><img src="/simplykiwi/img/kiwi.svg" alt="" width="430" height="430"><h1 class="mid">This one’s gone off.</h1><p class="say">There’s no page here. The link may be old or mistyped.</p><a class="pill" href="/simplykiwi/">Go to the home page</a></div>`}));
 fs.writeFileSync('site.webmanifest',JSON.stringify({name:'SimplyKiwi',short_name:'SimplyKiwi',start_url:'./',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[{src:'img/touch.png',sizes:'512x512',type:'image/png'}]},null,1));
-fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc></url><url><loc>${SITE}about/</loc></url></urlset>\n`);
+fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc></url><url><loc>${SITE}about/</loc></url><url><loc>${SITE}stamped/support/</loc></url><url><loc>${SITE}stamped/privacy/</loc></url></urlset>\n`);
 fs.writeFileSync('.nojekyll','');

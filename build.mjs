@@ -98,19 +98,21 @@ ${[['crossbound','Crossbound',-285,-95,-80],['stamped','Stamped',285,-95,90],['s
 <section class="film" aria-label="Crossbound in motion">
 <ul class="reel" tabindex="0" aria-label="Crossbound videos">
 ${[['The whole city, in motion.','Trains on their tracks. Buses on their streets. Boats on the water.'],
-['Pick a train. Hop on.','Follow it over bridges and around every curve.'],
-['See the next turn first.','Ride behind your bus and know where it’s headed.'],
+['Watch your train pull in.','The platform fills, the doors open, and everyone steps aboard.'],
+['Know which car to ride.','Step off right by your transfer, or right by your exit.'],
+['Ride behind your bus.','Follow it around the corner, stop by stop.'],
+['Cross the harbor.','Ferries leave a wake as they go, right where they are.'],
+['Grab a bike.','See what’s waiting at every dock, electric ones included.'],
 ['If it’s raining, it’s raining.','Rain, snow and fog roll across the map as they happen.'],
-['Bridges soar. Tunnels dive.','Tracks run at their real height, above the street and below it.'],
 ['Leave at the perfect minute.','Your next departure, with the walk already counted.']].map(clip).join('\n')}
 </ul>
 <div class="controls" hidden><button type="button" class="prev" aria-label="Previous video">‹</button><div class="marks"></div><button type="button" class="next" aria-label="Next video">›</button><button type="button" class="toggle" aria-label="Pause videos">❚❚</button></div>
 </section>
 
 ${screens([['screen-1','Everything, everywhere','See what’s moving around you right now.','Crossbound’s 3D map of Midtown Manhattan by day'],
-['screen-2','Ride along','Next stop, delays and all, from right behind the train.','Following a 7 train at night near Queensboro Plaza'],
-['screen-3','Door to door','Routes built on live times, not wishful thinking.','Crossbound directions from Times Square to Water Street'],
-['screen-4','Better after dark','A night map made for the ride home.','The Financial District at night in Crossbound']],'Crossbound screens')}
+['screen-2','Ride along','Through the tunnels, from right behind the train.','Following an E train through its tunnel in Greenwich Village'],
+['screen-3','Find your way down','Entrances, stairs and elevators, all in 3D.','The Times Square station’s entrances, stairs, elevators and platforms in 3D'],
+['screen-4','Better after dark','A night map made for the ride home.','Midtown Manhattan at night in Crossbound']],'Crossbound screens')}
 <div class="wrap"><p class="fine">Free, with no account needed. For iPhone, iPad and Apple Watch. Crossbound is independent and isn’t made, endorsed or sponsored by any transit agency. Some positions and times are estimates.</p></div>
 </div>
 

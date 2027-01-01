@@ -145,12 +145,18 @@ h1,h2,h3{line-height:1.04;letter-spacing:-.035em;font-weight:700;text-wrap:balan
 .fine{font-size:14px;line-height:1.5;color:var(--soft);max-width:74ch;padding-bottom:clamp(70px,12vh,130px)}
 
 /* Stamped */
-.stamped{background:linear-gradient(#e9f5ff,#eefadf 70%,#fff)}
-.stamped .soon{color:#0b62ad}
+.stamped{background:linear-gradient(#9dd3e6,#fff8e7 26%,#fff8e7 82%,#fff);--ink:#16294d;--soft:#4d5a75;color:var(--ink)}
+.stamped .soon{color:#0c6a70}
+/* The film sits in its own navy, which runs on from the video's edges */
+.takeoff{background:#16294d;color:#fff8e7;--soft:#c9d3e6;padding:clamp(56px,11vh,110px) 0;margin:clamp(20px,5vh,50px) 0 clamp(40px,8vh,80px)}
+.takeoff .wrap{display:grid;gap:30px;justify-items:center;text-align:center}
+.takeoff .say{margin:16px auto 0;max-width:36ch}
+.takeoff video{width:min(100%,420px,calc(78svh*.755));height:auto;background:#16294d;cursor:pointer}
+@media(min-width:900px){.takeoff .wrap{grid-template-columns:1fr auto;text-align:left;align-items:center;gap:70px}.takeoff .say{margin-left:0}}
 .stamped .name{color:var(--ink)}
 .count{text-align:center;padding:40px 0 36px}
 .count b{display:block;font-size:clamp(120px,32vw,330px);line-height:.92;letter-spacing:-.065em;font-weight:800;font-variant-numeric:tabular-nums;
-  background:linear-gradient(105deg,#0d5fc0,#1f93ea 45%,#1fb0b4 72%,#62b536);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
+  background:linear-gradient(105deg,#16294d,#0c6a70 40%,#36b3a5 68%,#f4743b);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
 .count span{font-size:clamp(22px,3.600vw,38px);font-weight:700;letter-spacing:-.03em}
 .facts{display:grid;gap:26px;padding:30px 0 60px}
 .facts b{display:block;font-size:22px;letter-spacing:-.02em;margin-bottom:4px}

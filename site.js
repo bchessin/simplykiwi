@@ -72,9 +72,14 @@ if(!calm){let was='';const lay=()=>{if(line){const r=line.getBoundingClientRect(
   const roller=document.querySelector('.roller');if(roller&&scrollY<innerHeight/2)roller.animate([{transform:'translateX(-120vw) rotate(-460deg)'},{transform:'none'}],{duration:1300,easing:'cubic-bezier(.16,.8,.24,1)',fill:'backwards'})}
 
 // Safari colors its own bars from the page's background, so that follows whichever section fills the screen
-const rooms=[['.hero','#ffffff'],['.statement','#f6ffd3'],['.night','#000000'],['.stamped','#eaf6ef'],['.originals','#ffffff'],['.founder','#22313f'],['.about-hero','#ffffff'],['.reach','#22313f'],['.block','#ffffff'],['footer','#ffffff']];
+const rooms=[['.hero','#ffffff'],['.statement','#f6ffd3'],['.night','#000000'],['.stamped','#fff8e7'],['.stamped .lead','#b9dce2'],['.stamped .count','#fff8e7'],['.takeoff','#16294d'],['.stamped .screens','#fff8e7'],['.stamped .facts','#ffffff'],['.originals','#ffffff'],['.founder','#22313f'],['.about-hero','#ffffff'],['.reach','#22313f'],['.block','#ffffff'],['footer','#ffffff']];
 const room=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){here=e.target;paint(here.dataset.room)}},{rootMargin:'-50% 0px -50% 0px'});
 for(const[q,c]of rooms)for(const e of $(q)){e.dataset.room=e.dataset.room||c;room.observe(e)}
+
+// Stamped's film: plays while it's on screen, and a tap pauses it. With Reduce Motion it waits for its own controls.
+const film=document.querySelector('.takeoff video');
+if(film){let held=false;if(calm)film.controls=true;else{film.addEventListener('click',()=>{held=!film.paused;held?film.pause():film.play().catch(()=>{})});
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!held)film.play().catch(()=>{film.controls=true});else film.pause()},{threshold:.4}).observe(film)}}
 
 // The video reel: plays the clip in the middle and moves on by itself until someone takes over
 const reel=document.querySelector('.reel');

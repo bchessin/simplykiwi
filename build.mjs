@@ -17,7 +17,7 @@ const I={
  code:svg('<path d="M8.700 5.300a1.200 1.200 0 0 1 0 1.700l-5 5 5 5A1.200 1.200 0 0 1 7 18.700l-5.900-5.900a1.200 1.200 0 0 1 0-1.700L7 5.300a1.200 1.200 0 0 1 1.700 0zm6.600 0a1.200 1.200 0 0 1 1.700 0l5.900 5.800a1.200 1.200 0 0 1 0 1.700L17 18.700a1.200 1.200 0 0 1-1.700-1.700l5-5-5-5a1.200 1.200 0 0 1 0-1.700z"/>'),
  work:svg('<path d="M9 4a2 2 0 0 0-2 2v1H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3V6a2 2 0 0 0-2-2zm0 2h6v1H9z"/>'),
  heart:svg('<path d="M12 21C6 16.600 2.500 13.200 2.500 9A5 5 0 0 1 12 6.700 5 5 0 0 1 21.500 9c0 4.200-3.500 7.600-9.500 12z"/>')};
-const page=({title,desc,path='',root='',tab,body})=>`<!doctype html>
+const page=({title,desc,path='',root='',tab,share='share',body})=>`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -29,7 +29,7 @@ const page=({title,desc,path='',root='',tab,body})=>`<!doctype html>
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}img/share.jpg">
+<meta property="og:image" content="${SITE}img/${share}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${root}img/kiwi.svg" type="image/svg+xml">
@@ -128,14 +128,21 @@ ${screens([['screen-1','Everything, everywhere','See what’s moving around you 
 <p class="say">You took the photos. Stamped remembers the trips. It turns your library into a living map of every country, state and city you’ve set foot in, with nothing to type.</p>
 <p class="soon" style="margin-top:22px">Coming soon</p></div></div></section>
 <div class="count wrap"><b data-count="197">197</b><span>countries out there. How many are yours?</span></div>
-${screens([['stamped-1','Your world, counted','Countries, continents and cities at a glance.','Stamped’s overview showing 28 countries visited'],
-['stamped-2','Watch it fill in','Every place you’ve been, lit up on the map.','Stamped’s map of visited countries and cities in Europe'],
-['stamped-3','Every stamp','From one-day layovers to year after year.','Stamped’s list of visited countries by continent'],
-['stamped-4','Relive any trip','Open a country and it all comes back.','Stamped’s page for Japan with photos, years and cities']],'Stamped screens')}
+<section class="takeoff"><div class="wrap"><div class="rise"><h3 class="mid">Watch your year take off.</h3>
+<p class="say">A little plane flies to every country you visited, in the order you went, and stamps each one as it lands. Your year becomes a video, ready for Instagram Stories or X.</p></div>
+<video class="rise" src="video/stamped-film.mp4" poster="img/stamped-film.jpg" width="648" height="858" muted loop playsinline preload="none" aria-label="A sample of Stamped’s video: a plane flies from New York to Japan, South Korea, Portugal, Mexico and Canada, and each country fills with color"></video>
+</div></section>
+${screens([['stamped-1','Your world, counted','Countries, continents and cities at a glance.','Stamped’s overview showing 28 countries visited, on a world map'],
+['stamped-2','Watch it fill in','Every place you’ve been, on the map.','Stamped’s map with visited countries in Europe, Africa and South America'],
+['stamped-3','A stamp for each','Open a country and it all comes back.','Stamped’s page for Japan: a postmarked stamp, photos, cities and years'],
+['stamped-4','Month by month','Every country by when you went, made to share.','A card listing 28 countries and 2 territories by the month of each first visit']],'Stamped screens')}
 <div class="wrap">
 <ul class="facts"><li class="rise"><b>Zero data entry</b><span>Your photos already know where they were taken. Stamped does the rest.</span></li>
 <li class="rise" style="--i:1"><b>Trips, untangled</b><span>It knows home from away, and sorts your travels into real visits and trips.</span></li>
-<li class="rise" style="--i:2"><b>Yours alone</b><span>Your photos are never uploaded. Ever.</span></li></ul>
+<li class="rise" style="--i:2"><b>Where to next</b><span>Keep a bucket list, and watch each place get its stamp when you make it there.</span></li>
+<li class="rise"><b>A milestone for every first</b><span>Your first country, your tenth, both hemispheres. Each one is a stamp of its own.</span></li>
+<li class="rise" style="--i:1"><b>On every screen</b><span>iPhone, iPad, Apple Watch and widgets, with layouts made for iPhone Duo.</span></li>
+<li class="rise" style="--i:2"><b>Yours alone</b><span>Your photos are never uploaded. Ever. <a href="stamped/privacy/">How it works</a>.</span></li></ul>
 <p class="fine">For iPhone, iPad and Apple Watch. Screens show sample travels.</p>
 </div>
 </div>
@@ -205,7 +212,7 @@ for(const[name,title,desc]of[
  ['support','Help with Stamped','Answers about missing places, wrong locations, trips, workouts, flights, iCloud and removing ads, and how to reach us.'],
  ['privacy','Stamped and your privacy','What Stamped reads, what it keeps on your device, and the few things that leave it. Your photos are never uploaded.']]){
  fs.mkdirSync(`stamped/${name}`,{recursive:true});
- fs.writeFileSync(`stamped/${name}/index.html`,page({title,desc,path:`stamped/${name}/`,root:'../../',body:fs.readFileSync(`text/stamped-${name}.html`,'utf8').trimEnd()}))}
+ fs.writeFileSync(`stamped/${name}/index.html`,page({title,desc,path:`stamped/${name}/`,root:'../../',share:'stamped-share',body:fs.readFileSync(`text/stamped-${name}.html`,'utf8').trimEnd()}))}
 
 fs.writeFileSync('404.html',page({root:'/simplykiwi/',title:'Page not found: SimplyKiwi',desc:'This page doesn’t exist.',body:`
 <div class="wrap lost"><img src="/simplykiwi/img/kiwi.svg" alt="" width="430" height="430"><h1 class="mid">This one’s gone off.</h1><p class="say">There’s no page here. The link may be old or mistyped.</p><a class="pill" href="/simplykiwi/">Go to the home page</a></div>`}));

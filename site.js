@@ -47,8 +47,8 @@ function direct(){running.forEach(a=>a.cancel());running=[];manual=[];tie.of=new
       tie(s,hero,[{opacity:1,transform:at(0),offset:0},{opacity:0,transform:at(.3),offset:.3},{opacity:0,transform:at(.3),offset:1}]);
       tie(s,hero,[{visibility:'visible',offset:0},{visibility:'visible',offset:.27},{visibility:'hidden',offset:.28},{visibility:'hidden',offset:1}])}
   }
-  if(duo){const fold=duo.querySelector('.fold'),grow=parseFloat(getComputedStyle(fold).getPropertyValue('--grow'))||.12,shut=p=>1-ease(clamp((p-.1)/.58));
-    tie(fold,duo,steps(40,p=>{const c=shut(p);return{transform:`scale(${1+c*grow}) translateX(${c*-25}%) rotateX(${c*7}deg) rotateY(${c*-9}deg)`}}));
+  if(duo){const fold=duo.querySelector('.fold'),grow=parseFloat(getComputedStyle(fold).getPropertyValue('--grow'))||.12,shut=p=>1-ease(clamp((p-.1)/.58)),lean=p=>1-ease(clamp((p-.55)/.45));
+    tie(fold,duo,steps(40,p=>{const c=shut(p);return{transform:`scale(${1+c**4*grow}) rotateX(${-8-c*3-lean(p)*2}deg) rotateY(${-18-c*10-lean(p)*2}deg) translateX(${c*-25}%)`}}));
     tie(duo.querySelector('.half.l'),duo,steps(40,p=>({transform:`rotateY(${shut(p)*179.500}deg)`})));
     for(const s of $('.shade',duo))tie(s,duo,steps(40,p=>({opacity:shut(p)*.62})));
     tie(duo.querySelector('.flat'),duo,[{opacity:0,offset:0},{opacity:0,offset:.675},{opacity:1,offset:.69},{opacity:1,offset:1}]);

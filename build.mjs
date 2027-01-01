@@ -64,6 +64,13 @@ const clip=([h,p],i)=>`<li class="clip"><div class="words"><h3>${h}</h3><p>${p}<
 const screens=(list,alt)=>`<ul class="screens" tabindex="0" aria-label="${alt}">
 ${list.map(([img,b,t,d],i)=>{const k=i-1.500;return `<li style="--off:${-k*62}%;--tilt:${k*5}deg;--drop:${(k*k*16).toFixed(0)}px"><div class="device"><i class="isle"></i><img src="img/${img}.jpg" alt="${d}" width="640" height="1391" loading="lazy"></div><div><b>${b}</b><span>${t}</span></div></li>`}).join('\n')}
 </ul><div class="dots" aria-hidden="true"></div>`;
+// iPhone Duo's metal edge, as flat strips stood on end around each half: three sides, the hinge, and corners of seven strips each.
+// Lengths are shares of the open width (--w in style.css); --t is how thick a half is. Brighter on top, as lit from above.
+const edge=side=>{const H=2007/2853,R=.045,N=7,out=[],right=side==='r',X=x=>right?x:.5-x;
+  const strip=(x0,y0,x1,y1,more='')=>{x0=X(x0);x1=X(x1);const dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy),ny=(right?-dx:dx)/l,b=.86-.2*ny,c=k=>`rgb(${[176,183,193].map(v=>Math.min(255,Math.round(v*b*k))).join()})`;
+    out.push(`<s style="left:${(x0*200).toFixed(3)}%;top:${(y0/H*100).toFixed(3)}%;width:calc(var(--w)*${(l+.0006).toFixed(5)});transform:rotateZ(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(2)}deg) rotateX(-90deg);--a:${c(.5)};--b:${c(1.55)};--c:${c(1)}">${more}</s>`)};
+  const arc=(cx,cy,from)=>{for(let i=0;i<N;i++){const p=k=>{const a=(from+90*k/N)*Math.PI/180;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]},[a,b]=[p(i),p(i+1)];strip(...a,...b)}};
+  strip(0,0,.5-R,0);arc(.5-R,R,-90);strip(.5,R,.5,H-R,right?'<u></u>':'');arc(.5-R,H-R,0);strip(.5-R,H,0,H);strip(0,H,0,0);return out.join('')};
 const card=(id,name,kind,text,i)=>`<article class="card rise" id="${id}" style="--i:${i%2}">${icon(id)}<h3>${name}</h3><p class="kind">${kind}</p><p class="body">${text}</p></article>`;
 
 fs.writeFileSync('index.html',page({tab:'home',title:'SimplyKiwi: Apps that go places',
@@ -88,8 +95,8 @@ ${[['crossbound','Crossbound',-285,-95,-80],['stamped','Stamped',285,-95,90],['s
 <section class="stage duo" aria-label="Crossbound on iPhone Duo"><div class="pin">
 <p class="cap a">Big city.</p>
 <div class="fold" role="img" aria-label="An iPhone Duo unfolding to show Crossbound’s night map of Midtown Manhattan across its inner screen">
-<div class="half r"><div class="face in"><i></i><b class="shade"></b></div></div>
-<div class="half l"><div class="face in"><i></i><b class="shade"></b></div><div class="face cover"><img src="img/duo-cover.jpg" alt="" width="900" height="1309"></div></div>
+<div class="half r">${edge('r')}<div class="face in"><i></i></div><b class="shade"></b></div>
+<div class="half l">${edge('l')}<div class="face in"><i></i></div><b class="shade"></b><div class="face cover"><img src="img/duo-cover.jpg" alt="" width="900" height="1309"></div></div>
 <div class="flat"></div>
 </div>
 <p class="cap b">Bigger canvas.<small>Unfold iPhone Duo and Midtown opens up with it.</small></p>

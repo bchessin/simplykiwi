@@ -117,9 +117,9 @@ ${[['The whole city, in motion.','Trains on their tracks. Buses on their streets
 </section>
 
 ${screens([['screen-1','Everything, everywhere','See what’s moving around you right now.','Crossbound’s 3D map of Midtown Manhattan by day'],
-['screen-2','Ride along','Through the tunnels, from right behind the train.','Following an E train through its tunnel in Greenwich Village'],
-['screen-3','Find your way down','Entrances, stairs and elevators, all in 3D.','The Times Square station’s entrances, stairs, elevators and platforms in 3D'],
-['screen-4','Better after dark','A night map made for the ride home.','Midtown Manhattan at night in Crossbound']],'Crossbound screens')}
+['screen-2','Your car lights up','Wait in the right spot, then step into the glow.','A 7 train at 82 St with cars 4 and 5 lit up, and a sign saying to wait where they stop'],
+['screen-3','Make your transfer','The right car, then up or down to the right level.','Changing from the F to the J at Delancey St-Essex St: board car 5 or 6, then go up a level'],
+['screen-4','Find your way down','Entrances, stairs and elevators, all in 3D.','The Times Square station’s entrances, stairs, elevators and platforms in 3D']],'Crossbound screens')}
 <div class="wrap"><p class="fine">Free, with no account needed. For iPhone, iPad and Apple Watch. Crossbound is independent and isn’t made, endorsed or sponsored by any transit agency. Some positions and times are estimates.</p></div>
 </div>
 
